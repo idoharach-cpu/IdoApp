@@ -17,11 +17,11 @@ public partial class SignUpPage : ContentPage
 
     public SignUpPage()
     {
-        InitializeComponent();
+        //InitializeComponent();
         BindingContext = this;
 
         _entryAsPassword = true;
-        _passwordIconCode = FontHelper.CLOSED_EYE_ICON;
+        //_passwordIconCode = FontHelper.CLOSED_EYE_ICON;
 
         ShowPasswordCommand = new Command(TogglePasswordButton);
         SignInCommand = new Command(SignUp, Validate);
@@ -33,27 +33,27 @@ public partial class SignUpPage : ContentPage
         set
         {
             if (_firstName != value)
-{
+            {
                 _firstName = value;
                 OnPropertyChanged();
             }
         }
     }
-    public string LastName { ...}
-    public string UserEmail { ...}
-    public string UserPassword { ...}
-    public string Mobile { ...}
-    public bool EntryAsPassword { ...}
-    public string PasswordIconCode { ...}
+    //public string LastName { ...}
+    //public string UserEmail { ...}
+    //public string UserPassword { ...}
+    //public string Mobile { ...}
+    //public bool EntryAsPassword { ...}
+    //public string PasswordIconCode { ...}
 
 
     private void TogglePasswordButton()
     {
-        PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
-        if (EntryAsPassword)
-            PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
-        else
-            PasswordIconCode = FontHelper.OPEN_EYE_ICON;
+        //PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
+        //if (EntryAsPassword)
+        //    PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
+        //else
+        //    PasswordIconCode = FontHelper.OPEN_EYE_ICON;
 
     }
     private void SignUp()
