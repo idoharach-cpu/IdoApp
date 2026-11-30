@@ -1,9 +1,9 @@
 namespace IdoApp;
 
-public partial class NewPage1 : ContentPage
+public partial class FirstPage : ContentPage
 {
-	public NewPage1()
+	public FirstPage()
 	{
-		InitializeComponent();
+        InitializeComponent();
 	}
 }

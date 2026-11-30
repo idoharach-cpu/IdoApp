@@ -1,3 +1,4 @@
+using IdoApp.Helpers;
 using System.Windows.Input;
 
 namespace IdoApp.Views;
@@ -17,11 +18,11 @@ public partial class SignUpPage : ContentPage
 
     public SignUpPage()
     {
-        //InitializeComponent();
+        InitializeComponent();
         BindingContext = this;
 
         _entryAsPassword = true;
-        //_passwordIconCode = FontHelper.CLOSED_EYE_ICON;
+        _passwordIconCode = FontHelper.CLOSED_EYE_ICON;
 
         ShowPasswordCommand = new Command(TogglePasswordButton);
         SignInCommand = new Command(SignUp, Validate);
@@ -39,21 +40,88 @@ public partial class SignUpPage : ContentPage
             }
         }
     }
-    //public string LastName { ...}
-    //public string UserEmail { ...}
-    //public string UserPassword { ...}
-    //public string Mobile { ...}
-    //public bool EntryAsPassword { ...}
-    //public string PasswordIconCode { ...}
+    public string LastName
+    {
+        get => _lastName;
+        set
+        {
+            if (_lastName != value)
+            {
+                _lastName = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    public string UserEmail
+    {
+        get => _email;
+        set
+        {
+            if (_email != value)
+            {
+                _email = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    public string UserPassword
+    {
+        get => _password;
+        set
+        {
+            if (_password != value)
+            {
+                _password = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    public string Mobile
+    {
+        get => _mobile;
+        set
+        {
+            if (_mobile != value)
+            {
+                _mobile = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public bool EntryAsPassword
+    {
+        get => _entryAsPassword;
+        set
+        {
+            if (_entryAsPassword != value)
+            {
+                _entryAsPassword = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    public string PasswordIconCode
+    {
+        get => _passwordIconCode;
+        set
+        {
+            if (_passwordIconCode != value)
+            {
+                _passwordIconCode = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
 
     private void TogglePasswordButton()
     {
-        //PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
-        //if (EntryAsPassword)
-        //    PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
-        //else
-        //    PasswordIconCode = FontHelper.OPEN_EYE_ICON;
+        PasswordEntry.IsPassword = !PasswordEntry.IsPassword;
+        if (EntryAsPassword)
+            PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
+        else
+            PasswordIconCode = FontHelper.OPEN_EYE_ICON;
 
     }
     private void SignUp()

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IdoApp.ViewModel
 {
-    internal class SignUpViewModel
+    public class SignUpViewModel
     {
     }
 }

@@ -23,7 +23,6 @@
                 Title="First Page"
                 ContentTemplate="{DataTemplate local:FirstPage}"
                 Route="FirstPage" />
-
     </FlyoutItem>
     <FlyoutItem Title="Secend Page" Icon="settings.png">
         <ShellContent
