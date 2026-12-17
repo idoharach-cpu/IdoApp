@@ -10,5 +10,7 @@ namespace IdoApp.Model
     {
         public string? UserEmail { get; set; }
         public string? UserPassword { get; set; }
+
+        public bool IsAdmin { get; set; }
     }
 }

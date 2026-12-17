@@ -3,7 +3,7 @@
     x:Class="IdoApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:IdoApp"
+    xmlns:local="clr-namespace:IdoApp.Views"
     Title="IdoApp">
 
     <!--<ShellContent
@@ -18,17 +18,34 @@
             Route="MainPage" />
 
     </FlyoutItem>
-    <FlyoutItem Title="First Page" Icon="user.png">
-        <ShellContent   
-                Title="First Page"
-                ContentTemplate="{DataTemplate local:FirstPage}"
-                Route="FirstPage" />
-    </FlyoutItem>
-    <FlyoutItem Title="Secend Page" Icon="settings.png">
-        <ShellContent
-            Title="Secend Page"
-            ContentTemplate="{DataTemplate local:SecondPage}"
-            Route="SecondPage" />
-    </FlyoutItem>
+
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xe9ba;"
+                HorizontalOptions="Start"/>     
+            <!--IsAdmin Option-->
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xf02e;"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"/> 
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+    
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:UsersListPage}"
+        Route="UsersListPage" />
 
 </Shell>
