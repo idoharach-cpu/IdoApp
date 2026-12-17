@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace IdoApp.ViewModel
 {
+    //new sign up branch
     public class SignUpViewModel
     {
     }
