@@ -68,16 +68,13 @@
 	  <Compile Update="FirstPage.xaml.cs">
 	    <DependentUpon>FirstPage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="SecendPage.xaml.cs">
-	    <DependentUpon>SecendPage.xaml</DependentUpon>
-	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="FirstPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="SecendPage.xaml">
+	  <MauiXaml Update="SecondPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\SignInPage.xaml">
