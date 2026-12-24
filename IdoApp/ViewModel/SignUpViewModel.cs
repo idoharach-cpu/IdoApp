@@ -1,5 +1,4 @@
-﻿using Android.Widget;
-using IdoApp.Helpers;
+﻿using IdoApp.Helpers;
 using IdoApp.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -21,6 +20,7 @@ namespace IdoApp.ViewModel
         private string? _mobile;
         private bool _entryAsPassword;
         private string? _passwordIconCode;
+        private INavigation _navigation;
 
         public string? FirstName
         {
@@ -35,7 +35,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public string? LastName
         {
             get => _lastName;
@@ -49,7 +48,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public string? UserEmail
         {
             get => _email;
@@ -63,7 +61,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public string? UserPassword
         {
             get => _password;
@@ -77,7 +74,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public string? Mobile
         {
             get => _mobile;
@@ -91,7 +87,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public bool EntryAsPassword
         {
             get => _entryAsPassword;
@@ -104,7 +99,6 @@ namespace IdoApp.ViewModel
                 }
             }
         }
-
         public string? PasswordIconCode
         {
             get => _passwordIconCode;
@@ -120,21 +114,35 @@ namespace IdoApp.ViewModel
 
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignUpCommand { get; }
+        public ICommand NavigateToSignInCommand { get; }
 
-        public SignUpViewModel()
+        public SignUpViewModel(INavigation navigation)
         {
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
             ShowPasswordCommand = new Command(TogglePasswordButton);
             SignUpCommand = new Command(SignUp, Validate);
+            NavigateToSignInCommand = new Command(NavigateToSignIn);
+
+            _navigation = navigation;
+
+            if ((App.Current as App)!.IsDebugMode == true)
+            {
+                FirstName = "Amigo";
+                LastName = "Cartel";
+                UserEmail = "admin@mail.com";
+                UserPassword = "123456";
+                Mobile = "0526655423";
+            }
         }
 
         private void TogglePasswordButton()
-        {
-            EntryAsPassword = !EntryAsPassword;
+        {           
             PasswordIconCode = EntryAsPassword
                 ? FontHelper.CLOSED_EYE_ICON
                 : FontHelper.OPEN_EYE_ICON;
+
+            EntryAsPassword = !EntryAsPassword;
         }
 
         private bool Validate()
@@ -150,11 +158,15 @@ namespace IdoApp.ViewModel
 
         private async void SignUp()
         {
-            await Toast.Make("SignUp new user", ToastDuration.Short, 14).Show();
+            //await Toast.Make("SignUp new user", ToastDuration.Short, 14).Show();
             // Register user into DB
             // Save User to Current User
             // Go to Main Page
         }
 
+        private async void NavigateToSignIn()
+        {
+            await _navigation.PopAsync();
+        }
     }
 }

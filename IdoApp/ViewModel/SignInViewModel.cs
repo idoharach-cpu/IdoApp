@@ -1,5 +1,6 @@
 ﻿using IdoApp.Helpers;
 using IdoApp.Service;
+using IdoApp.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +19,6 @@ namespace IdoApp.ViewModels
         private bool _isMessageLableVisible;
         private string? _messageText;
         private Color? _messageColor;
-        private bool _isDebugMode => true;
         private DBMokup? _dBMokup;
 
         public string TogglePasswordButtonText
@@ -109,13 +109,14 @@ namespace IdoApp.ViewModels
                 }
             }
         }
+        private INavigation _navigation;
 
         // Commands
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignInCommand { get; }
+        public ICommand NavigateToSignUpCommand { get; }
 
-
-        public SignInViewModel()
+        public SignInViewModel(INavigation navigation)
         {
             //ShowPasswordCommand = new Command(OnTugglePasswordButtonClicked);
 
@@ -128,15 +129,16 @@ namespace IdoApp.ViewModels
                     TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
                 EntryAsPassword = !EntryAsPassword;
             });
-
             SignInCommand = new Command(OnSignInButtonClicked, CanSignIn);
+            NavigateToSignUpCommand = new Command(NavigateToSignUp);
 
             TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
 
             EntryAsPassword = true;
             _dBMokup = new DBMokup();
+            _navigation = navigation;
 
-            if (_isDebugMode)
+            if ((App.Current as App)!.IsDebugMode==true)
             {
                 UserName = "admin@mail.com";
                 UserPassword = "admin";
@@ -162,6 +164,10 @@ namespace IdoApp.ViewModels
         private bool CanSignIn()
         {
             return !(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(UserPassword));
+        }
+        private async void NavigateToSignUp()
+        {
+            await _navigation.PushAsync(new SignUpPage());
         }
     }
 }

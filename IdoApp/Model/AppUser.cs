@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace IdoApp.Model
 {
-    public class User
+    public class AppUser
     {
         public string? UserEmail { get; set; }
         public string? UserPassword { get; set; }
+        public bool IsAdmin { get; set; }
     }
 }
