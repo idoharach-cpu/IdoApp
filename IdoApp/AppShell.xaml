@@ -4,31 +4,60 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:IdoApp"
-    Title="IdoApp">
-
-    <!--<ShellContent
+    Title="IdoApp" >
+    
+     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />-->
+        ContentTemplate="{DataTemplate local:MainPage}" 
+        Route="MainPage" />
 
-    <FlyoutItem Title="Home" Icon="home.png">
-        <ShellContent
-            Title="Home"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <!--Home Option>-->
+            <Button
+                Margin ="0,5,5,5"
+                BackgroundColor ="Wheat"
+                Command="{Binding NavigateToHomePageCommand}"
+                FontFamily ="MaterialIcons"
+                FontSize ="24"
+                HorizontalOptions ="Start"
+                Text ="{Binding HomeIcon}"
+                TextColor ="Black" />
 
-    </FlyoutItem>
-    <FlyoutItem Title="First Page" Icon="user.png">
-        <ShellContent   
-                Title="First Page"
-                ContentTemplate="{DataTemplate local:FirstPage}"
-                Route="FirstPage" />
-    </FlyoutItem>
-    <FlyoutItem Title="Secend Page" Icon="settings.png">
-        <ShellContent
-            Title="Secend Page"
-            ContentTemplate="{DataTemplate local:SecondPage}"
-            Route="SecondPage" />
-    </FlyoutItem>
+            <!--Account Option-->
+            <Button
+                Margin ="5"
+                BackgroundColor ="Wheat"
+                Command="{Binding NavigateToAccountPageCommand}"
+                FontFamily =" MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text ="{Binding AccountIcon}"
+                TextColor ="Black" />
 
+            <!--IsAdmin Option-->
+            <Button
+                Margin="5"
+                BackgroundColor ="Wheat"
+                Command="{Binding NavigateToAdminPageCommand}"
+                FontFamily ="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions ="Start"
+                IsVisible="{Binding IsAdmin}"
+                Text ="{Binding AdminIcon}"
+                TextColor ="Black" />
+
+            <!--Logout Option-->
+            <Button
+                Margin="5"
+                BackgroundColor ="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions ="Start"
+                Text="{Binding ExitIcon}"
+                TextColor ="Black"/>
+
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 </Shell>

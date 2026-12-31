@@ -1,4 +1,5 @@
-﻿using IdoApp.Helpers;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using IdoApp.Helpers;
 using IdoApp.Service;
 using IdoApp.Views;
 using System;
@@ -8,15 +9,17 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
+
 namespace IdoApp.ViewModels
 {
-    public class SignInViewModel : ViewModelBase //ObservableObject
+    public class SignInViewModel : ObservableObject
     {
         private string? _togglePasswordButtonText;
         private string? _userName;
         private string? _password;
         private bool _entryAsPassword;
         private bool _isMessageLableVisible;
+        private string _signInMessageColor;
         private string? _messageText;
         private Color? _messageColor;
         private DBMokup? _dBMokup;
@@ -45,6 +48,21 @@ namespace IdoApp.ViewModels
                 }
             }
         }
+
+        public string SignInMessageColor
+        {
+            get => _signInMessageColor;
+            set
+            {
+                if (value != _signInMessageColor)
+                {
+                    _signInMessageColor = value;
+                    OnPropertyChanged(nameof(SignInMessageColor));
+                }
+
+            }
+        }
+
         public string UserName
         {
             get => _userName!;
@@ -141,25 +159,28 @@ namespace IdoApp.ViewModels
             if ((App.Current as App)!.IsDebugMode==true)
             {
                 UserName = "admin@mail.com";
-                UserPassword = "admin";
+                UserPassword = "123456";
             }
         }
 
         void OnSignInButtonClicked()
         {
+            // זיהוי משתשמש לפי שם משתמש וסיסמה
             if (_dBMokup!.IsExist(UserName, UserPassword))
             {
-                MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
-                MessageColor = Colors.Green;
-                //Show a success message or navigate to the next page
+                //Update the current user in the app's state
+                (App.Current as App)!.CurrentUser = _dBMokup.GetUserByEmail(UserName);
+
+                //Navigate to the main page
+                Application.Current.Windows[0].Page = new AppShell();             
             }
             else
             {
                 MessageText = MessagesHelper.SIGNINERRORMESSAGE;
                 MessageColor = Colors.Red;
                 //DisplayAlert("Error", "Invalid username or password.", "OK");
+                IsMessageLableVisible = true;
             }
-            IsMessageLableVisible = true;
         }
         private bool CanSignIn()
         {

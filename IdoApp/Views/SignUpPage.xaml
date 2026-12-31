@@ -59,7 +59,7 @@
                     <Entry
                         FontSize=" 18 "
                         Placeholder="Last Name"
-                        Text=""
+                        Text="{Binding LastName}"
                         TextColor="Wheat" />
                 </Border>
 
@@ -96,7 +96,7 @@
                             FontSize=" 18 "
                             IsPassword="True"
                             Placeholder="Password"
-                            Text=""
+                            Text="{Binding EntryAsPassword}"
                             TextColor="Wheat"
                             VerticalOptions="Center" />
 
@@ -125,13 +125,14 @@
                         FontSize=" 18 "
                         Keyboard="Telephone"
                         Placeholder="Mobile"
-                        Text=""
+                        Text="{Binding Mobile}"
                         TextColor="Wheat" />
 
                 </Border>
 
                 <!--  כפתור הרשמה  -->
                 <Button
+                    Command="{Binding SignUpCommand}"
                     CornerRadius=" 8"
                     FontSize=" 20 "
                     HeightRequest=" 70 "

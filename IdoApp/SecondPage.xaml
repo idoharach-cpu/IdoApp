@@ -4,10 +4,17 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="SecondPage">
-    <VerticalStackLayout>
-        <Label
-            HorizontalOptions="Center"
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" />
+
+    <VerticalStackLayout
+          Padding ="30,0"
+          Spacing ="25">    
+           <Image
+              Aspect ="AspectFit"
+              HeightRequest ="185"
+              Source ="dotnet_bot.png"/>
+           <Label
+              FontSize ="30"
+              Text ="1 First Page!"
+              HorizontalOptions ="Center"/>
     </VerticalStackLayout>
 </ContentPage>
